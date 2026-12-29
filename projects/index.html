@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png">
   <link rel="manifest" href="../images/site.webmanifest">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/custom.css">
+  <link rel="stylesheet" href="https://xosh.org/css/style.css">
+  <link rel="stylesheet" href="https://xosh.org/css/custom.css">
   <style>
     .projects-page { max-width: 980px; margin: 0 auto; }
     .projects-page main { max-width: none; width: 100%; }
@@ -32,7 +32,7 @@
     .project-card__main:hover h2 { color: #613dc1; text-decoration: underline; }
     .project-card__main:focus-visible, .project-source:focus-visible, .project-tag:focus-visible { outline: 2px solid #613dc1; outline-offset: 3px; }
     .project-thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 3px; background: #eee8f6; }
-    .project-thumb img + .project-thumb__fallback { display: none; }
+    .project-thumb img + .project-thumb__fallback { display: none !important; }
     .project-thumb img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
     .project-thumb__fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; overflow: hidden; color: #30224d; background: radial-gradient(circle at 74% 30%, rgba(255,255,255,.82) 0 7%, transparent 7.5%), radial-gradient(circle at 24% 76%, rgba(255,255,255,.42) 0 14%, transparent 14.5%), linear-gradient(135deg, color-mix(in srgb, var(--thumb-accent), white 78%), #efe9f6 60%, #e8dbc5); }
     .project-thumb__fallback::before, .project-thumb__fallback::after { content: ""; position: absolute; width: 9rem; height: 9rem; border: 1px solid rgba(97,61,193,.18); border-radius: 50%; }
