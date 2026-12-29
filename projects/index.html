@@ -31,14 +31,8 @@
     .project-card__main { display: block; color: inherit; border: 0 !important; text-decoration: none; }
     .project-card__main:hover h2 { color: #613dc1; text-decoration: underline; }
     .project-card__main:focus-visible, .project-source:focus-visible, .project-tag:focus-visible { outline: 2px solid #613dc1; outline-offset: 3px; }
-    .project-thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 3px; background: #eee8f6; }
-    .project-thumb img + .project-thumb__fallback { display: none !important; }
+    .project-thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 3px; background: transparent; }
     .project-thumb img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
-    .project-thumb__fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; overflow: hidden; color: #30224d; background: radial-gradient(circle at 74% 30%, rgba(255,255,255,.82) 0 7%, transparent 7.5%), radial-gradient(circle at 24% 76%, rgba(255,255,255,.42) 0 14%, transparent 14.5%), linear-gradient(135deg, color-mix(in srgb, var(--thumb-accent), white 78%), #efe9f6 60%, #e8dbc5); }
-    .project-thumb__fallback::before, .project-thumb__fallback::after { content: ""; position: absolute; width: 9rem; height: 9rem; border: 1px solid rgba(97,61,193,.18); border-radius: 50%; }
-    .project-thumb__fallback::after { width: 6rem; height: 6rem; }
-    .project-thumb__mark { z-index: 1; font: 3.2rem/1 Baskerville, "Times New Roman", serif; color: var(--thumb-accent); }
-    .project-thumb__kind { z-index: 1; font: .7rem/1.2 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #514365; }
     .project-card h2 { margin: .65rem 0 .35rem; font-size: 1.15rem; line-height: 1.15; font-style: normal; color: #222; }
     .project-card p { margin: 0 0 .55rem; color: #4e4a54; font-size: .9rem; line-height: 1.4; }
     .project-card__meta { display: flex; align-items: flex-end; justify-content: space-between; gap: .45rem; margin-top: auto; padding-top: .35rem; border-top: 1px solid #eee8f6; }
@@ -80,330 +74,303 @@
       <section class="project-grid" id="project-grid" aria-label="Projects">
       <article class="project-card" data-tags="visual experiments vibe-coded">
         <a class="project-card__main" href="https://xosh.org/solid-array-stereograms/" aria-label="Open Parallax · Solid Array Stereograms">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/solid-array-stereograms/main/previews/aurora.webp" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◌</span><span class="project-thumb__kind">3D scenes</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/solid-array-stereograms.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Parallax · Solid Array Stereograms</h2>
+<h2>Parallax · Solid Array Stereograms</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/solid-array-stereograms" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="games visual vibe-coded">
         <a class="project-card__main" href="https://xosh.org/quadplay-across-the-lake-js/" aria-label="Open Across the Lake">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/quadplay-across-the-lake-js/main/assets/cabins_0.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">〰</span><span class="project-thumb__kind">Browser game</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/quadplay-across-the-lake-js.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Across the Lake</h2>
+<h2>Across the Lake</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/quadplay-across-the-lake-js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools health experiments vibe-coded">
         <a class="project-card__main" href="https://xosh.org/webcam-heart-rate/" aria-label="Open PulseCam">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◉</span><span class="project-thumb__kind">Webcam experiment</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/webcam-heart-rate.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>PulseCam</h2>
+<h2>PulseCam</h2>
           <p>measure heart rate via webcam</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="health" aria-label="Filter by Health">Health</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/webcam-heart-rate" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="games tools pwa vibe-coded">
         <a class="project-card__main" href="https://xosh.org/Urdu-Learning-Games/" aria-label="Open Urdu Learning Games">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/Urdu-Learning-Games/main/public/icons/pwa-512x512.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">ا</span><span class="project-thumb__kind">Learning games</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/Urdu-Learning-Games.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Urdu Learning Games</h2>
+<h2>Urdu Learning Games</h2>
           <p>for kids</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/Urdu-Learning-Games" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools vibe-coded">
         <a class="project-card__main" href="https://xosh.org/AutomateWebBuilder/" aria-label="Open Automate Web Builder">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/AutomateWebBuilder/claude/awesome-clarke-exzlbg/screenshot.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⤢</span><span class="project-thumb__kind">Flow editor</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/AutomateWebBuilder.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Automate Web Builder</h2>
+<h2>Automate Web Builder</h2>
           <p>Create and Edit LlamaLabs Automate flows in browser easily or using AI agents</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/AutomateWebBuilder" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools reference vibe-coded">
         <a class="project-card__main" href="https://xosh.org/google-takeout-viewer/" aria-label="Open Google Takeout Viewer">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▤</span><span class="project-thumb__kind">Local data viewer</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/google-takeout-viewer.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Google Takeout Viewer</h2>
+<h2>Google Takeout Viewer</h2>
           <p>Modular vanilla HTML/JS viewer for Google Takeout exports (Fit/Health, etc.)</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/google-takeout-viewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools games vibe-coded">
         <a class="project-card__main" href="https://xosh.org/EpicGamesToIsThereAnyDeal/" aria-label="Open Epic Games to IsThereAnyDeal">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⇄</span><span class="project-thumb__kind">Library utility</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/EpicGamesToIsThereAnyDeal.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Epic Games to IsThereAnyDeal</h2>
+<h2>Epic Games to IsThereAnyDeal</h2>
           <p>Import list of games on Epic store on ITAD (isthereanydeal.com)</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/EpicGamesToIsThereAnyDeal" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools pwa vibe-coded">
         <a class="project-card__main" href="https://xosh.org/kindlewall/" aria-label="Open Kindlewall">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/kindlewall/main/original_kindle_screensavers/letterpress_type.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▧</span><span class="project-thumb__kind">Kindle utility</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/kindlewall.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Kindlewall</h2>
+<h2>Kindlewall</h2>
           <p>PWA to resize images to Kindle Paperwhite wallpaper dimensions</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/kindlewall" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual experiments vibe-coded">
         <a class="project-card__main" href="https://xosh.org/NoMansSkyThreeJS/" aria-label="Open No Man’s Sky · three.js">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/NoMansSkyThreeJS/claude/dazzling-feynman-4rdjm9/docs/05-surface.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✧</span><span class="project-thumb__kind">Procedural universe</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/NoMansSkyThreeJS.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>No Man’s Sky · three.js</h2>
+<h2>No Man’s Sky · three.js</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/NoMansSkyThreeJS" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual experiments vibe-coded">
         <a class="project-card__main" href="https://xosh.org/ProceduralPlanets/" aria-label="Open Procedural Galaxy">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✶</span><span class="project-thumb__kind">Space visualizer</span></div>
-          </div>
-          <h2>Procedural Galaxy</h2>
+<h2>Procedural Galaxy</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ProceduralPlanets" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools games vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/SteamCollectionsManager/" aria-label="Open Steam Collections Manager">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/SteamCollectionsManager/main/image_18.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▱</span><span class="project-thumb__kind">Steam library tool</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/SteamCollectionsManager.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Steam Collections Manager</h2>
+<h2>Steam Collections Manager</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/SteamCollectionsManager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual experiments vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/artificial-life/" aria-label="Open Artificial Life">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/artificial-life/main/universe.gif" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◎</span><span class="project-thumb__kind">Simulation</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/artificial-life.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Artificial Life</h2>
+<h2>Artificial Life</h2>
           <p>A simple (300 lines of code) reproduction of Computational Life: How Well-formed, Self-replicating Programs Emerge from Simple Interaction</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/artificial-life" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="games reference vibe-coded">
-        <a class="project-card__main" href="https://smusamashah.github.io/BallXPitEvolutionTree/" aria-label="Open Ball x Pit Evolution Tree">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/BallXPitEvolutionTree/main/images/Assassin.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✦</span><span class="project-thumb__kind">Game reference</span></div>
+        <a class="project-card__main" href="https://xosh.org/BallXPitEvolutionTree/ballxpit_graph.html" aria-label="Open Ball x Pit Evolution Tree">
+          <div class="project-thumb">
+            <img src="thumbnails/BallXPitEvolutionTree.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Ball x Pit Evolution Tree</h2>
+<h2>Ball x Pit Evolution Tree</h2>
           <p>Ball x Pit Evolution Tree</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/BallXPitEvolutionTree" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="experiments visual vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/bedtime/" aria-label="Open Bedtime">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/bedtime/main/demo-1.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">☾</span><span class="project-thumb__kind">Browser experiment</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/bedtime.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Bedtime</h2>
+<h2>Bedtime</h2>
           <p>Fall asleep by watching JavaScript load</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/bedtime" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools health pwa mobile-only vibe-coded">
         <a class="project-card__main" href="https://xosh.org/heart-rate/" aria-label="Open Pulse Monitor">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/heart-rate/main/Screenshot1.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">♥</span><span class="project-thumb__kind">Phone camera</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/heart-rate.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Pulse Monitor</h2>
+<h2>Pulse Monitor</h2>
           <p>Heart rate monitor PWA for phone. Uses your finger on camera to work</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="health" aria-label="Filter by Health">Health</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button><button class="project-tag" type="button" data-tag="mobile-only" aria-label="Filter by Phone only">Phone only</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/heart-rate" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai reference vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/sd-1.4-artists-urania-mirror/" aria-label="Open SD 1.4 Artist List · mirror">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd-1.4-artists-urania-mirror/main/top-sd-artists_files/Patrick%20Heron-0.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/sd-1.4-artists-urania-mirror.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>SD 1.4 Artist List · mirror</h2>
+<h2>SD 1.4 Artist List · mirror</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd-1.4-artists-urania-mirror" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual experiments vibe-coded">
-        <a class="project-card__main" href="https://smusamashah.github.io/dither-painter/" aria-label="Open Dither Painter">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⠿</span><span class="project-thumb__kind">Pixel art</span></div>
+        <a class="project-card__main" href="https://xosh.org/dither-painter/dither-painter-chatgpt.html" aria-label="Open Dither Painter">
+          <div class="project-thumb">
+            <img src="thumbnails/dither-painter.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Dither Painter</h2>
+<h2>Dither Painter</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/dither-painter" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai visual vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/HuaDeObfuscated/" aria-label="Open Hua">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/HuaDeObfuscated/main/Hua-Demo.gif" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✎</span><span class="project-thumb__kind">AI image editor</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/HuaDeObfuscated.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Hua</h2>
+<h2>Hua</h2>
           <p>Hua is an AI image editor with Stable Diffusion (and more).</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/HuaDeObfuscated" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools reference vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/ytch/" aria-label="Open YTCH">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▶</span><span class="project-thumb__kind">Channel directory</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/ytch.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>YTCH</h2>
+<h2>YTCH</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ytch" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools reference vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/GistViewer/?username=smusamashah" aria-label="Open GistViewer">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">≡</span><span class="project-thumb__kind">Gist browser</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/GistViewer.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>GistViewer</h2>
+<h2>GistViewer</h2>
           <p>Very simple HTML/JS based Github&#39;s gists viewer</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/GistViewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools experiments vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/OneNoteInBrowser/" aria-label="Open OneNote in Browser">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/OneNoteInBrowser/main/onenote-tabs-1.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▤</span><span class="project-thumb__kind">Offline notebook</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/OneNoteInBrowser.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>OneNote in Browser</h2>
+<h2>OneNote in Browser</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/OneNoteInBrowser" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools visual vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/archetype/" aria-label="Open Archetype">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/archetype/master/static/example.PNG" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">┌</span><span class="project-thumb__kind">ASCII prototyping</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/archetype.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Archetype</h2>
+<h2>Archetype</h2>
           <p>Archetype | ASCII prototyping tool</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/archetype" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai reference vibe-coded">
         <a class="project-card__main" href="https://xosh.org/sd_1.4_list_of_artists/" aria-label="Open SD 1.4 Artist List">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd_1.4_list_of_artists/main/images/D1IcoNht.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/sd_1.4_list_of_artists.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>SD 1.4 Artist List</h2>
+<h2>SD 1.4 Artist List</h2>
           <p>Reference List of Stable Diffusion 1.4 Artists</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd_1.4_list_of_artists" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai reference visual vibe-coded">
         <a class="project-card__main" href="https://xosh.org/clip-artists/" aria-label="Open CLIP Artists">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/clip-artists/main/output/by%20Aaron%20Douglas_000.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◒</span><span class="project-thumb__kind">Artist reference</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/clip-artists.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>CLIP Artists</h2>
+<h2>CLIP Artists</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/clip-artists" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai experiments vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/SDNodeBasedUI/" aria-label="Open SD Node Based UI">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⋈</span><span class="project-thumb__kind">Stable Diffusion</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/SDNodeBasedUI.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>SD Node Based UI</h2>
+<h2>SD Node Based UI</h2>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/SDNodeBasedUI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="ai visual tools vibe-coded">
         <a class="project-card__main" href="https://smusamashah.github.io/openOutpaint/" aria-label="Open openOutpaint">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/openOutpaint/main/docs/02-sample.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◉</span><span class="project-thumb__kind">AI art tool</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/openOutpaint.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>openOutpaint</h2>
+<h2>openOutpaint</h2>
           <p>local offline javascript and html canvas outpainting gizmo for stable diffusion webUI API 🐠</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="vibe-coded" aria-label="Filter by Vibe coded">Vibe coded</button></div><a class="project-source" href="https://github.com/SMUsamaShah/openOutpaint" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual reference handwritten">
         <a class="project-card__main" href="https://xosh.org/Kurzweil-CyberArt-AARON-Image-Viewer/" aria-label="Open AARON Image Viewer">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◫</span><span class="project-thumb__kind">Image viewer</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/Kurzweil-CyberArt-AARON-Image-Viewer.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>AARON Image Viewer</h2>
+<h2>AARON Image Viewer</h2>
           <p>AARON Image Viewer</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools handwritten">
         <a class="project-card__main" href="https://xosh.org/remarkable-grid-template/" aria-label="Open reMarkable Grid Template Generator">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▦</span><span class="project-thumb__kind">Template generator</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/remarkable-grid-template.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>reMarkable Grid Template Generator</h2>
+<h2>reMarkable Grid Template Generator</h2>
           <p>Remarkable (Pixel Perfect) Grid Template Generator</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/remarkable-grid-template" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="tools experiments handwritten">
-        <a class="project-card__main" href="https://smusamashah.github.io/headtrackr/" aria-label="Open Headtrackr">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://auduno.github.io/headtrackr/examples/media/facetracking_thumbnail.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⌖</span><span class="project-thumb__kind">Webcam tracking</span></div>
+        <a class="project-card__main" href="https://github.com/SMUsamaShah/headtrackr" aria-label="Open Headtrackr">
+          <div class="project-thumb">
+            <img src="thumbnails/headtrackr.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Headtrackr</h2>
+<h2>Headtrackr</h2>
           <p>Javascript library for headtracking via webcam and WebRTC/getUserMedia</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/headtrackr" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="games tools handwritten">
         <a class="project-card__main" href="https://smusamashah.github.io/chip8js/" aria-label="Open CHIP-8 Emulator">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▣</span><span class="project-thumb__kind">JavaScript emulator</span></div>
-          </div>
-          <h2>CHIP-8 Emulator</h2>
+<h2>CHIP-8 Emulator</h2>
           <p>Yet another chip-8 emulator in JavaScript</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/chip8js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual tools handwritten">
         <a class="project-card__main" href="https://smusamashah.github.io/sorting-algorithms-visual-comparison/" aria-label="Open Visualize and Listen to Sorting Algorithms">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/VisualizingSorts/master/screenshot1.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">↕</span><span class="project-thumb__kind">Sorting visualizer</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/VisualizingSorts.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Visualize and Listen to Sorting Algorithms</h2>
+<h2>Visualize and Listen to Sorting Algorithms</h2>
           <p>Visualize sorting algorithms</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/VisualizingSorts" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
       <article class="project-card" data-tags="visual experiments handwritten">
         <a class="project-card__main" href="https://smusamashah.github.io/ProceduralTrees/ProceduralTree.html" aria-label="Open Procedural Trees">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/ProceduralTrees/master/samples/tree1.png" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">♧</span><span class="project-thumb__kind">Generative art</span></div>
+          <div class="project-thumb">
+            <img src="thumbnails/ProceduralTrees.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
           </div>
-          <h2>Procedural Trees</h2>
+<h2>Procedural Trees</h2>
           <p>Generates pretty trees from given seed</p>
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="handwritten" aria-label="Filter by Handwritten">Handwritten</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ProceduralTrees" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
@@ -424,7 +391,7 @@
       var labels = {ai:"AI & Stable Diffusion",visual:"Visual",games:"Games",health:"Health",tools:"Tools",reference:"Reference",experiments:"Experiments",pwa:"PWA","mobile-only":"Phone only","vibe-coded":"Vibe coded",handwritten:"Handwritten"};
       var grid = document.getElementById("project-grid");
       grid.querySelectorAll(".project-thumb img").forEach(function (img) {
-        img.addEventListener("error", function () { img.remove(); });
+        img.addEventListener("error", function () { img.closest(".project-thumb").remove(); });
       });
       var cards = Array.prototype.slice.call(grid.querySelectorAll(".project-card"));
       var filterBox = document.getElementById("project-filters");
