@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | XOSH.ORG</title>
+  <meta name="description" content="Browser projects, experiments, games and tools by Usama Shah.">
+  <link rel="canonical" href="https://xosh.org/projects/">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="manifest" href="/images/site.webmanifest">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/custom.css">
+  <style>
+    .projects-page { max-width: 980px; margin: 0 auto; }
+    .projects-page .projects-intro { max-width: 700px; margin: 0 auto 1.25rem; text-align: center; }
+    .projects-page h1 { margin: 2.4rem 0 .7rem; }
+    .projects-page .projects-intro p { margin: .35rem 0; }
+    .project-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem; margin: 1.4rem auto .7rem; }
+    .project-filter { appearance: none; border: 1px solid #d8c8ae; background: #fff; color: #4b3b65; border-radius: 999px; padding: .35rem .7rem; font: inherit; font-size: .85rem; line-height: 1.25; cursor: pointer; }
+    .project-filter:hover, .project-filter:focus-visible { border-color: #613dc1; outline: 2px solid #613dc1; outline-offset: 2px; }
+    .project-filter[aria-pressed="true"] { color: #fff; background: #613dc1; border-color: #613dc1; }
+    .project-filter__count { opacity: .72; font-size: .78em; margin-left: .15rem; }
+    .project-filter-clear { border: 0; background: transparent; color: #613dc1; text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; padding: .35rem; }
+    .project-filter-clear[hidden] { display: none; }
+    .project-results { text-align: center; color: #666; font-size: .85rem; margin: .6rem 0 1rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+    .project-card { min-width: 0; display: flex; flex-direction: column; border: 1px dotted #d8c8ae; border-radius: 6px; padding: .55rem; background: #fff; }
+    .project-card__main { display: block; color: inherit; border: 0 !important; text-decoration: none; }
+    .project-card__main:hover h2 { color: #613dc1; text-decoration: underline; }
+    .project-card__main:focus-visible, .project-source:focus-visible, .project-tag:focus-visible { outline: 2px solid #613dc1; outline-offset: 3px; }
+    .project-thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 3px; background: #eee8f6; }
+    .project-thumb img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
+    .project-thumb__fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; overflow: hidden; color: #30224d; background: radial-gradient(circle at 74% 30%, rgba(255,255,255,.82) 0 7%, transparent 7.5%), radial-gradient(circle at 24% 76%, rgba(255,255,255,.42) 0 14%, transparent 14.5%), linear-gradient(135deg, color-mix(in srgb, var(--thumb-accent), white 78%), #efe9f6 60%, #e8dbc5); }
+    .project-thumb__fallback::before, .project-thumb__fallback::after { content: ""; position: absolute; width: 9rem; height: 9rem; border: 1px solid rgba(97,61,193,.18); border-radius: 50%; }
+    .project-thumb__fallback::after { width: 6rem; height: 6rem; }
+    .project-thumb__mark { z-index: 1; font: 3.2rem/1 Baskerville, "Times New Roman", serif; color: var(--thumb-accent); }
+    .project-thumb__kind { z-index: 1; font: .7rem/1.2 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #514365; }
+    .project-card h2 { margin: .65rem 0 .35rem; font-size: 1.15rem; line-height: 1.15; font-style: normal; color: #222; }
+    .project-card p { margin: 0 0 .55rem; color: #4e4a54; font-size: .9rem; line-height: 1.4; }
+    .project-card__meta { display: flex; align-items: flex-end; justify-content: space-between; gap: .45rem; margin-top: auto; padding-top: .35rem; border-top: 1px solid #eee8f6; }
+    .project-card__tags { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .project-tag { border: 1px solid #e1d9ec; border-radius: 999px; background: #f8f5fb; color: #514365; font: .72rem/1.2 Arial, sans-serif; padding: .2rem .42rem; cursor: pointer; }
+    .project-tag:hover { border-color: #613dc1; color: #613dc1; }
+    .project-source { flex: 0 0 auto; color: #613dc1; font-size: .78rem; border-bottom: 1px solid #ccc; white-space: nowrap; }
+    .project-card[hidden] { display: none !important; }
+    .project-empty { display: none; text-align: center; padding: 2rem 1rem; color: #666; }
+    .project-empty.is-visible { display: block; }
+    .lists-note { text-align: center; margin: 1.6rem auto .4rem; font-size: .9rem; }
+    .lists-note a { border-bottom: 1px solid #ccc; }
+    @media (max-width: 720px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .project-grid { grid-template-columns: 1fr; } .project-card { padding: .6rem; } .project-card__meta { align-items: center; } }
+    @media (prefers-reduced-motion: no-preference) { .project-card { transition: border-color .15s ease; } .project-card:hover { border-color: #613dc1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li class="pull-left"><a href="https://xosh.org/">~/xosh.org</a></li>
+        <li class="pull-left current"><a href="/projects/" aria-current="page">~/projects</a></li>
+        <li class="pull-left"><a href="/lists/">~/lists</a></li>
+        <li class="pull-left"><a href="/tags/">~/tags</a></li>
+        <li class="pull-right"><a href="/index.xml">~/rss</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="content-wrapper projects-page">
+    <main>
+      <section class="projects-intro">
+        <h1>Projects</h1>
+        <p>A collection of browser tools, games, visual experiments and references.</p>
+        <div class="project-filters" id="project-filters" aria-label="Filter projects"></div>
+        <button class="project-filter-clear" id="clear-filters" type="button" hidden>Clear filters</button>
+        <p class="project-results" id="project-results" aria-live="polite"></p>
+      </section>
+      <section class="project-grid" id="project-grid" aria-label="Projects">
+      <article class="project-card" data-tags="tools health pwa mobile-only">
+        <a class="project-card__main" href="https://xosh.org/heart-rate/" aria-label="Open Pulse Monitor">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/heart-rate/main/Screenshot1.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">♥</span><span class="project-thumb__kind">Phone camera</span></div>
+          </div>
+          <h2>Pulse Monitor</h2>
+          <p>Measure and record your pulse with a fingertip over your phone camera. Runs in the browser and works offline after first load.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="health" aria-label="Filter by Health">Health</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button><button class="project-tag" type="button" data-tag="mobile-only" aria-label="Filter by Phone only">Phone only</button></div><a class="project-source" href="https://github.com/SMUsamaShah/heart-rate" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://xosh.org/solid-array-stereograms/" aria-label="Open Parallax · Solid Array Stereograms">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/solid-array-stereograms/main/previews/aurora.webp" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◌</span><span class="project-thumb__kind">3D scenes</span></div>
+          </div>
+          <h2>Parallax · Solid Array Stereograms</h2>
+          <p>Build and view stereograms from repeating arrays of 3D objects, with scene editing, depth maps and export.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/solid-array-stereograms" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="games visual">
+        <a class="project-card__main" href="https://xosh.org/quadplay-across-the-lake-js/" aria-label="Open Across the Lake">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/quadplay-across-the-lake-js/main/assets/cabins_0.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">〰</span><span class="project-thumb__kind">Browser game</span></div>
+          </div>
+          <h2>Across the Lake</h2>
+          <p>A stone-skipping game. Throw with the keyboard, a tap or a gamepad, then time the next skip.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button></div><a class="project-source" href="https://github.com/SMUsamaShah/quadplay-across-the-lake-js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/ProceduralTrees/ProceduralTree.html" aria-label="Open Procedural Trees">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/ProceduralTrees/master/samples/tree1.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">♧</span><span class="project-thumb__kind">Generative art</span></div>
+          </div>
+          <h2>Procedural Trees</h2>
+          <p>Generate fractal trees from a seed and explore different growth styles.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ProceduralTrees" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="games tools pwa">
+        <a class="project-card__main" href="https://xosh.org/Urdu-Learning-Games/" aria-label="Open Urdu Learning Games">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/Urdu-Learning-Games/main/public/icons/pwa-512x512.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">ا</span><span class="project-thumb__kind">Learning games</span></div>
+          </div>
+          <h2>Urdu Learning Games</h2>
+          <p>Free, offline-friendly games for teaching young children Urdu letters, numbers and first words.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button></div><a class="project-source" href="https://github.com/SMUsamaShah/Urdu-Learning-Games" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools reference">
+        <a class="project-card__main" href="https://xosh.org/google-takeout-viewer/" aria-label="Open Google Takeout Viewer">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▤</span><span class="project-thumb__kind">Local data viewer</span></div>
+          </div>
+          <h2>Google Takeout Viewer</h2>
+          <p>Explore health and activity data from a Google Takeout export locally in your browser.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/google-takeout-viewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual tools">
+        <a class="project-card__main" href="https://smusamashah.github.io/sorting-algorithms-visual-comparison/" aria-label="Open Visualize and Listen to Sorting Algorithms">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/VisualizingSorts/master/screenshot1.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">↕</span><span class="project-thumb__kind">Sorting visualizer</span></div>
+          </div>
+          <h2>Visualize and Listen to Sorting Algorithms</h2>
+          <p>Compare sorting algorithms side by side and hear their progress as they work.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button></div><a class="project-source" href="https://github.com/SMUsamaShah/VisualizingSorts" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools">
+        <a class="project-card__main" href="https://xosh.org/AutomateWebBuilder/" aria-label="Open Automate Web Builder">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/AutomateWebBuilder/claude/awesome-clarke-exzlbg/screenshot.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⤢</span><span class="project-thumb__kind">Flow editor</span></div>
+          </div>
+          <h2>Automate Web Builder</h2>
+          <p>Create and edit LlamaLabs Automate flows in a browser, by hand or with AI agents.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button></div><a class="project-source" href="https://github.com/SMUsamaShah/AutomateWebBuilder" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual reference">
+        <a class="project-card__main" href="https://xosh.org/Kurzweil-CyberArt-AARON-Image-Viewer/" aria-label="Open AARON Image Viewer">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◫</span><span class="project-thumb__kind">Image viewer</span></div>
+          </div>
+          <h2>AARON Image Viewer</h2>
+          <p>Browse image files produced by Harold Cohen’s AARON program.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/Kurzweil-CyberArt-AARON-Image-Viewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools visual">
+        <a class="project-card__main" href="https://smusamashah.github.io/archetype/" aria-label="Open Archetype">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/archetype/master/static/example.PNG" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">┌</span><span class="project-thumb__kind">ASCII prototyping</span></div>
+          </div>
+          <h2>Archetype</h2>
+          <p>Sketch low-fidelity web interfaces using ASCII.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button></div><a class="project-source" href="https://github.com/SMUsamaShah/archetype" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/artificial-life/" aria-label="Open Artificial Life">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/artificial-life/main/universe.gif" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◎</span><span class="project-thumb__kind">Simulation</span></div>
+          </div>
+          <h2>Artificial Life</h2>
+          <p>A small simulation inspired by research on self-replicating programs and computational life.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/artificial-life" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="games reference">
+        <a class="project-card__main" href="https://smusamashah.github.io/BallXPitEvolutionTree/" aria-label="Open Ball x Pit Evolution Tree">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/BallXPitEvolutionTree/main/images/Assassin.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✦</span><span class="project-thumb__kind">Game reference</span></div>
+          </div>
+          <h2>Ball x Pit Evolution Tree</h2>
+          <p>Explore the evolution tree and combinations from Ball x Pit.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/BallXPitEvolutionTree" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="experiments visual">
+        <a class="project-card__main" href="https://smusamashah.github.io/bedtime/" aria-label="Open Bedtime">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/bedtime/main/demo-1.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">☾</span><span class="project-thumb__kind">Browser experiment</span></div>
+          </div>
+          <h2>Bedtime</h2>
+          <p>A quiet little page for falling asleep by watching JavaScript load.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button></div><a class="project-source" href="https://github.com/SMUsamaShah/bedtime" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="games tools">
+        <a class="project-card__main" href="https://smusamashah.github.io/chip8js/" aria-label="Open CHIP-8 Emulator">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▣</span><span class="project-thumb__kind">JavaScript emulator</span></div>
+          </div>
+          <h2>CHIP-8 Emulator</h2>
+          <p>Play CHIP-8 programs with a small emulator written in JavaScript.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button></div><a class="project-source" href="https://github.com/SMUsamaShah/chip8js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai reference visual">
+        <a class="project-card__main" href="https://xosh.org/clip-artists/" aria-label="Open CLIP Artists">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/clip-artists/main/output/by%20Aaron%20Douglas_000.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◒</span><span class="project-thumb__kind">Artist reference</span></div>
+          </div>
+          <h2>CLIP Artists</h2>
+          <p>Browse a visual catalogue of artists referenced in CLIP-based image generation.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button></div><a class="project-source" href="https://github.com/SMUsamaShah/clip-artists" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/dither-painter/" aria-label="Open Dither Painter">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⠿</span><span class="project-thumb__kind">Pixel art</span></div>
+          </div>
+          <h2>Dither Painter</h2>
+          <p>Paint with a browser-based tool built around dithered image patterns.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/dither-painter" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools games">
+        <a class="project-card__main" href="https://xosh.org/EpicGamesToIsThereAnyDeal/" aria-label="Open Epic Games to IsThereAnyDeal">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⇄</span><span class="project-thumb__kind">Library utility</span></div>
+          </div>
+          <h2>Epic Games to IsThereAnyDeal</h2>
+          <p>Import your Epic Games library into IsThereAnyDeal.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button></div><a class="project-source" href="https://github.com/SMUsamaShah/EpicGamesToIsThereAnyDeal" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools reference">
+        <a class="project-card__main" href="https://smusamashah.github.io/GistViewer/?username=smusamashah" aria-label="Open GistViewer">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">≡</span><span class="project-thumb__kind">Gist browser</span></div>
+          </div>
+          <h2>GistViewer</h2>
+          <p>A lightweight viewer for browsing GitHub Gists.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/GistViewer" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/headtrackr/" aria-label="Open Headtrackr">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⌖</span><span class="project-thumb__kind">Webcam tracking</span></div>
+          </div>
+          <h2>Headtrackr</h2>
+          <p>A JavaScript library for tracking head position through a webcam.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/headtrackr" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai visual">
+        <a class="project-card__main" href="https://smusamashah.github.io/HuaDeObfuscated/" aria-label="Open Hua">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/HuaDeObfuscated/main/Hua-Demo.gif" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✎</span><span class="project-thumb__kind">AI image editor</span></div>
+          </div>
+          <h2>Hua</h2>
+          <p>An AI image editor for Stable Diffusion and other image tools.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button></div><a class="project-source" href="https://github.com/SMUsamaShah/HuaDeObfuscated" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools pwa">
+        <a class="project-card__main" href="https://xosh.org/kindlewall/" aria-label="Open Kindlewall">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/kindlewall/main/original_kindle_screensavers/letterpress_type.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▧</span><span class="project-thumb__kind">Kindle utility</span></div>
+          </div>
+          <h2>Kindlewall</h2>
+          <p>Resize images to the exact wallpaper dimensions for a Kindle Paperwhite.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="pwa" aria-label="Filter by PWA">PWA</button></div><a class="project-source" href="https://github.com/SMUsamaShah/kindlewall" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://xosh.org/NoMansSkyThreeJS/" aria-label="Open No Man’s Sky · three.js">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✧</span><span class="project-thumb__kind">Procedural universe</span></div>
+          </div>
+          <h2>No Man’s Sky · three.js</h2>
+          <p>Explore a seeded procedural universe with planets, biomes and orbital views.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/NoMansSkyThreeJS" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/OneNoteInBrowser/" aria-label="Open OneNote in Browser">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/OneNoteInBrowser/main/onenote-tabs-1.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▤</span><span class="project-thumb__kind">Offline notebook</span></div>
+          </div>
+          <h2>OneNote in Browser</h2>
+          <p>An offline HTML and JavaScript notebook inspired by OneNote.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/OneNoteInBrowser" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai visual tools">
+        <a class="project-card__main" href="https://smusamashah.github.io/openOutpaint/" aria-label="Open openOutpaint">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/openOutpaint/main/docs/02-sample.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◉</span><span class="project-thumb__kind">AI art tool</span></div>
+          </div>
+          <h2>openOutpaint</h2>
+          <p>A local browser canvas for outpainting with the Stable Diffusion WebUI API.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button></div><a class="project-source" href="https://github.com/SMUsamaShah/openOutpaint" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="visual experiments">
+        <a class="project-card__main" href="https://xosh.org/ProceduralPlanets/" aria-label="Open Procedural Galaxy">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">✶</span><span class="project-thumb__kind">Space visualizer</span></div>
+          </div>
+          <h2>Procedural Galaxy</h2>
+          <p>An experimental browser view of a procedurally generated galaxy.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="visual" aria-label="Filter by Visual">Visual</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ProceduralPlanets" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools">
+        <a class="project-card__main" href="https://xosh.org/remarkable-grid-template/" aria-label="Open reMarkable Grid Template Generator">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▦</span><span class="project-thumb__kind">Template generator</span></div>
+          </div>
+          <h2>reMarkable Grid Template Generator</h2>
+          <p>Create dotted paper and grid templates sized for a reMarkable tablet.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button></div><a class="project-source" href="https://github.com/SMUsamaShah/remarkable-grid-template" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai experiments">
+        <a class="project-card__main" href="https://smusamashah.github.io/SDNodeBasedUI/" aria-label="Open SD Node Based UI">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">⋈</span><span class="project-thumb__kind">Stable Diffusion</span></div>
+          </div>
+          <h2>SD Node Based UI</h2>
+          <p>A work-in-progress node-based interface experiment for Stable Diffusion.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/SDNodeBasedUI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai reference">
+        <a class="project-card__main" href="https://xosh.org/sd_1.4_list_of_artists/" aria-label="Open SD 1.4 Artist List">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd_1.4_list_of_artists/main/images/D1IcoNht.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
+          </div>
+          <h2>SD 1.4 Artist List</h2>
+          <p>A browsable reference list of artists used in Stable Diffusion 1.4 prompts.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd_1.4_list_of_artists" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai reference">
+        <a class="project-card__main" href="https://smusamashah.github.io/sd-1.4-artists-urania-mirror/" aria-label="Open SD 1.4 Artist List · mirror">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd-1.4-artists-urania-mirror/main/top-sd-artists_files/Patrick%20Heron-0.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
+          </div>
+          <h2>SD 1.4 Artist List · mirror</h2>
+          <p>A mirrored copy of the Stable Diffusion 1.4 artist reference list.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd-1.4-artists-urania-mirror" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools games">
+        <a class="project-card__main" href="https://smusamashah.github.io/SteamCollectionsManager/" aria-label="Open Steam Collections Manager">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/SteamCollectionsManager/main/image_18.png" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▱</span><span class="project-thumb__kind">Steam library tool</span></div>
+          </div>
+          <h2>Steam Collections Manager</h2>
+          <p>Load a local Steam collections file to view, edit and rearrange game collections.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button></div><a class="project-source" href="https://github.com/SMUsamaShah/SteamCollectionsManager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="ai reference">
+        <a class="project-card__main" href="https://smusamashah.github.io/sd-1.4-artists-urania-mirror/" aria-label="Open Stable Diffusion Artist Mirror">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd-1.4-artists-urania-mirror/main/top-sd-artists_files/Patrick%20Heron-0.jpg" alt="" loading="lazy" decoding="async">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
+          </div>
+          <h2>Stable Diffusion Artist Mirror</h2>
+          <p>A browsable mirror of the Stable Diffusion 1.4 artist reference list.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd-1.4-artists-urania-mirror" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools reference">
+        <a class="project-card__main" href="https://smusamashah.github.io/ytch/" aria-label="Open YTCH">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">▶</span><span class="project-thumb__kind">Channel directory</span></div>
+          </div>
+          <h2>YTCH</h2>
+          <p>A simple launcher for YouTube channels organised by topic.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/ytch" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      <article class="project-card" data-tags="tools health experiments">
+        <a class="project-card__main" href="https://xosh.org/webcam-heart-rate/" aria-label="Open PulseCam">
+          <div class="project-thumb" style="--thumb-accent:#613dc1">
+            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◉</span><span class="project-thumb__kind">Webcam experiment</span></div>
+          </div>
+          <h2>PulseCam</h2>
+          <p>An experimental browser-only heart-rate estimator that samples colour changes from your face using a webcam.</p>
+        </a>
+        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="health" aria-label="Filter by Health">Health</button><button class="project-tag" type="button" data-tag="experiments" aria-label="Filter by Experiments">Experiments</button></div><a class="project-source" href="https://github.com/SMUsamaShah/webcam-heart-rate" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </article>
+      </section>
+      <p class="project-empty" id="project-empty">No projects match those tags. <button class="project-filter-clear" type="button" id="empty-clear">Clear filters</button></p>
+      <p class="lists-note">Looking for curated lists and prompt notes? <a href="/lists/">Visit the Lists page</a>.</p>
+    </main>
+  </div>
+  <footer>
+    <hr>
+    <a href="https://github.com/SMUsamaShah" target="_blank" rel="noopener noreferrer">GitHub</a> |
+    <a href="https://www.linkedin.com/in/smusamashah/">LinkedIn</a> |
+    <a href="/cv">Resume</a>
+  </footer>
+  <script>
+    (function () {
+      var grid = document.getElementById("project-grid");
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".project-card"));
+      var filterBox = document.getElementById("project-filters");
+      var resultText = document.getElementById("project-results");
+      var clearButton = document.getElementById("clear-filters");
+      var emptyMessage = document.getElementById("project-empty");
+      var emptyClear = document.getElementById("empty-clear");
+      var selected = new Set();
+      var tagNames = {};
+      cards.forEach(function (card) {
+        card.getAttribute("data-tags").split(" ").forEach(function (tag) {
+          tagNames[tag] = (tagNames[tag] || 0) + 1;
+        });
+      });
+      Object.keys(tagNames).sort(function (a, b) {
+        return (labels[a] || a).localeCompare(labels[b] || b);
+      }).forEach(function (tag) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "project-filter";
+        button.dataset.tag = tag;
+        button.setAttribute("aria-pressed", "false");
+        button.appendChild(document.createTextNode(labels[tag] || tag));
+        var count = document.createElement("span");
+        count.className = "project-filter__count";
+        count.textContent = tagNames[tag];
+        button.appendChild(count);
+        button.addEventListener("click", function () {
+          if (selected.has(tag)) selected.delete(tag); else selected.add(tag);
+          update();
+        });
+        filterBox.appendChild(button);
+      });
+      function clear() { selected.clear(); update(); }
+      function update() {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var cardTags = card.getAttribute("data-tags").split(" ");
+          var visible = selected.size === 0 || cardTags.some(function (tag) { return selected.has(tag); });
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        filterBox.querySelectorAll(".project-filter").forEach(function (button) {
+          button.setAttribute("aria-pressed", selected.has(button.dataset.tag) ? "true" : "false");
+        });
+        clearButton.hidden = selected.size === 0;
+        resultText.textContent = selected.size ? "Showing " + shown + " of " + cards.length + " projects" : "Showing all " + cards.length + " projects";
+        emptyMessage.classList.toggle("is-visible", shown === 0);
+      }
+      clearButton.addEventListener("click", clear);
+      emptyClear.addEventListener("click", clear);
+      grid.addEventListener("click", function (event) {
+        var tagButton = event.target.closest(".project-tag");
+        if (!tagButton) return;
+        var tag = tagButton.dataset.tag;
+        if (selected.has(tag)) selected.delete(tag); else selected.add(tag);
+        update();
+        window.scrollTo({ top: document.querySelector(".project-filters").getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+      });
+      update();
+    }());
+  </script>
+</body>
+</html>
