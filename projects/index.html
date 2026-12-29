@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/css/custom.css">
   <style>
     .projects-page { max-width: 980px; margin: 0 auto; }
+    .projects-page main { max-width: none; width: 100%; }
     .projects-page .projects-intro { max-width: 700px; margin: 0 auto 1.25rem; text-align: center; }
     .projects-page h1 { margin: 2.4rem 0 .7rem; }
     .projects-page .projects-intro p { margin: .35rem 0; }
@@ -395,17 +396,6 @@
         </a>
         <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="tools" aria-label="Filter by Tools">Tools</button><button class="project-tag" type="button" data-tag="games" aria-label="Filter by Games">Games</button></div><a class="project-source" href="https://github.com/SMUsamaShah/SteamCollectionsManager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       </article>
-      <article class="project-card" data-tags="ai reference">
-        <a class="project-card__main" href="https://smusamashah.github.io/sd-1.4-artists-urania-mirror/" aria-label="Open Stable Diffusion Artist Mirror">
-          <div class="project-thumb" style="--thumb-accent:#613dc1">
-            <img src="https://raw.githubusercontent.com/SMUsamaShah/sd-1.4-artists-urania-mirror/main/top-sd-artists_files/Patrick%20Heron-0.jpg" alt="" loading="lazy" decoding="async">
-            <div class="project-thumb__fallback" aria-hidden="true"><span class="project-thumb__mark">◍</span><span class="project-thumb__kind">Stable Diffusion reference</span></div>
-          </div>
-          <h2>Stable Diffusion Artist Mirror</h2>
-          <p>A browsable mirror of the Stable Diffusion 1.4 artist reference list.</p>
-        </a>
-        <div class="project-card__meta"><div class="project-card__tags"><button class="project-tag" type="button" data-tag="ai" aria-label="Filter by AI & Stable Diffusion">AI & Stable Diffusion</button><button class="project-tag" type="button" data-tag="reference" aria-label="Filter by Reference">Reference</button></div><a class="project-source" href="https://github.com/SMUsamaShah/sd-1.4-artists-urania-mirror" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-      </article>
       <article class="project-card" data-tags="tools reference">
         <a class="project-card__main" href="https://smusamashah.github.io/ytch/" aria-label="Open YTCH">
           <div class="project-thumb" style="--thumb-accent:#613dc1">
@@ -439,7 +429,11 @@
   </footer>
   <script>
     (function () {
+      var labels = {ai:"AI & Stable Diffusion",visual:"Visual",games:"Games",health:"Health",tools:"Tools",reference:"Reference",experiments:"Experiments",pwa:"PWA","mobile-only":"Phone only"};
       var grid = document.getElementById("project-grid");
+      grid.querySelectorAll(".project-thumb img").forEach(function (img) {
+        img.addEventListener("error", function () { img.remove(); });
+      });
       var cards = Array.prototype.slice.call(grid.querySelectorAll(".project-card"));
       var filterBox = document.getElementById("project-filters");
       var resultText = document.getElementById("project-results");
